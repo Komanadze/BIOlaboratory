@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ka">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>KnowLab · უჯრედის გაყოფა</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <div class="bar">
+      <div class="logo">
+        <svg viewBox="0 0 48 48" width="44" height="44">
+          <g
+            fill="none"
+            stroke="#7049ee"
+            stroke-width="3.5"
+            transform="translate(24 24) rotate(-42)"
+          >
+            <ellipse rx="21" ry="10" />
+            <ellipse rx="10" ry="21" />
+          </g>
+          <circle cx="24" cy="24" r="5" fill="#7145ed" />
+          <circle
+            cx="39"
+            cy="10"
+            r="5"
+            fill="#19bcac"
+            stroke="white"
+            stroke-width="2"
+          /></svg
+        >Know<span>Lab</span>
+      </div>
+      <nav>
+        <button class="chosen" data-icon="Microscope">სიმულაცია</button
+        ><button data-icon="Columns2">შედარება</button
+        ><button data-icon="GraduationCap">ტესტი</button>
+      </nav>
+      <button id="book" data-icon="BookOpen">ლექსიკონი</button>
+    </div>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>უჯრედის გაყოფა</h1>
+      <div id="mode">
+        <button class="active">მიტოზი</button><button>მეიოზი</button>
+      </div>
+    </div>
+    <section id="lab">
+      <div class="grid">
+        <div id="scene">
+          <canvas id="cell" width="1600" height="920"></canvas>
+          <button id="labels" aria-pressed="true">წარწერები <i></i></button>
+          <button
+            id="expand"
+            title="სრული ეკრანი"
+            data-icon="Maximize"
+          ></button>
+          <div class="zoom">
+            <button title="შემცირება" data-icon="Minus"></button
+            ><button title="საწყისი ზომა">100%</button
+            ><button title="გადიდება" data-icon="Plus"></button>
+          </div>
+        </div>
+        <article id="details"></article>
+      </div>
+      <div class="player">
+        <div id="strip"></div>
+        <div class="controls">
+          <button id="reset" title="თავიდან" data-icon="RotateCcw"></button
+          ><button id="prev" title="წინა" data-icon="SkipBack"></button
+          ><button id="play" title="დაწყება" data-icon="Play"></button
+          ><button id="next" title="შემდეგი" data-icon="SkipForward"></button>
+          <input
+            aria-label="ფაზა"
+            id="seek"
+            type="range"
+            min="0"
+            value="0"
+            step="0.01"
+          /><span id="pos"></span>
+          <select aria-label="სიჩქარე" id="speed">
+            <option>0.5×</option>
+            <option selected>1×</option>
+            <option>1.5×</option>
+            <option>2×</option>
+          </select>
+        </div>
+      </div>
+    </section>
+    <section id="other" hidden></section>
+  </main>
+  <dialog>
+    <button title="დახურვა" data-icon="X"></button>
+    <div></div>
+  </dialog>
+  <script type="module" src="main.js"></script>
+</html>
